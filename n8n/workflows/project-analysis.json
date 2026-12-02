@@ -1,0 +1,66 @@
+{
+  "name": "Project Analysis Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "project-analysis",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "599e9629-ce03-417e-8086-f3857bb0f059",
+      "name": "Webhook",
+      "webhookId": "c4da3c45-a265-495e-9ef2-cb0772e86b25"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/agent/analyze-project-ai",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"project_path\": \"{{ $json.body.project_path }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ecf34fa9-509b-42a1-8e0d-2254e6c7dac5",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ba73a514-3ce2-46c3-a835-d28cb61a3877",
+  "meta": {
+    "instanceId": "9393a0551321cea3ed94a489b80941128cc51f954ca9fe750e7463a60ab3be56"
+  },
+  "nodeGroups": [],
+  "id": "93GBebty377hy0vZ",
+  "tags": []
+}
