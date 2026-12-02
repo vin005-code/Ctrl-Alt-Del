@@ -26,46 +26,18 @@ Agents, Workflows & Tools (backend/app/agents/, workflows/, tools/): For complex
 
 External Automation (n8n/workflows/): Automated workflows in n8n handle event-driven pipelines and external service integrations.
 
-Project Structure
 
-Ctrl-Alt-Del/
-├── frontend/               # React + Vite web application (App.jsx, main.jsx)
-├── backend/
-│   ├── app/
-│   │   ├── agents/         # AI/task agent orchestration
-│   │   ├── workflows/      # Multi-step execution pipelines
-│   │   ├── tools/          # Actionable functions used by agents/workflows
-│   │   ├── services/       # Core business logic and database operations
-│   │   ├── api/            # HTTP endpoints and route handlers
-│   │   ├── models/         # Data schemas and validation models
-│   │   ├── core/           # App configuration and shared utilities
-│   │   └── main.py         # Backend entry point
-│   ├── tests/              # Automated backend tests
-│   └── test_docker.py      # Docker verification script
-├── n8n/workflows/          # Exported n8n automation workflows
-├── data/ctrl_alt_del.db    # Local SQLite database
-├── docker/                 # Container build configurations
-└── docker-compose.yml      # Multi-service container setup
-
-
-Quick Start
-
-Run with Docker
-
+Run with Docker:
 docker compose up --build
-
-
 Run Locally
 
 Backend:
-
 source .venv/bin/activate
 cd backend
 python -m app.main
 
 
 Frontend:
-
 cd frontend
 npm install
 npm run dev
