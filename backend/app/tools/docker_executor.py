@@ -7,6 +7,7 @@ from pathlib import Path
 
 DOCKER_IMAGE = "python:3.12-alpine"
 TIMEOUT_SECONDS = 15
+CLEANUP_TIMEOUT_SECONDS = 5
 MAX_CODE_SIZE = 50_000
 
 
@@ -75,7 +76,7 @@ async def execute_python(code: str) -> dict:
             return {
                 "success": False,
                 "output": "",
-                "error": "Execution timed out after 5 seconds."
+                "error": f"Execution timed out after {TIMEOUT_SECONDS} seconds."
             }
 
         except FileNotFoundError:
@@ -103,4 +104,11 @@ async def execute_python(code: str) -> dict:
                 stdout=asyncio.subprocess.DEVNULL,
                 stderr=asyncio.subprocess.DEVNULL
             )
-            await cleanup.wait()
+            try:
+                await asyncio.wait_for(
+                    cleanup.wait(),
+                    timeout=CLEANUP_TIMEOUT_SECONDS
+                )
+            except asyncio.TimeoutError:
+                cleanup.kill()
+                await cleanup.wait()

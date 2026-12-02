@@ -410,6 +410,8 @@ function App() {
     try {
       const response = await axios.post(`${API}/execute`, {
         code
+      }, {
+        timeout: 30000
       })
 
       setExecution(response.data)
@@ -417,7 +419,9 @@ function App() {
       setExecution({
         success: false,
         output: '',
-        error: error.response?.data?.detail || error.message
+        error: error.code === 'ECONNABORTED'
+          ? 'Code execution timed out. Check that Docker is running, then try again.'
+          : error.response?.data?.detail || error.message
       })
     } finally {
       setLoading(false)
